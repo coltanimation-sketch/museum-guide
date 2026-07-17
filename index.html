@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Guide</title>
+    <!-- Tailwind CSS, Google Fonts, Lucide Icons の読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- React と Babel の読み込み -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- ここにClaude Codeのコードを埋め込みます -->
+    <script type="text/babel">
+        // Lucideアイコンの取り出し
+        const { ArrowLeft, MapPin, Clock3, PlayCircle, Globe } = lucide;
+
+        // --- ここからClaude Codeのデータをそのまま移植 ---
+        const EXHIBITS = [
+          {
+            id: "jomon-01",
+            no: "014",
+            image: "https://picsum.photos/seed/jomon-pottery/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第1展示室", category: "考古", title: "縄文土器", subtitle: "縄文時代中期・約4500年前",
+                description: "火焔型の装飾が施された縄文中期の土器。煮炊きに使われたと考えられ、縁の隆起した文様には地域独自の造形美が見られる。" },
+              en: { room: "Gallery 1", category: "Archaeology", title: "Jomon Pottery", subtitle: "Middle Jomon period, c. 4,500 years ago",
+                description: "A Middle Jomon vessel with flame-like rim decoration. Likely used for cooking, its raised patterns reflect the distinctive craftsmanship of the region." },
+              zh: { room: "第1展厅", category: "考古", title: "绳纹陶器", subtitle: "绳纹时代中期・约4500年前",
+                description: "带有火焰状装饰的绳纹时代中期陶器。据推测用于烹煮食物,边缘隆起的花纹展现了当地独特的造型美。" },
+              ko: { room: "제1전시실", category: "고고", title: "조몬 토기", subtitle: "조몬시대 중기・약 4,500년 전",
+                description: "불꽃 모양 장식이 새겨진 조몬 중기의 토기. 조리에 사용된 것으로 추정되며, 가장자리의 융기 문양에서 지역 고유의 조형미를 엿볼 수 있다." },
+            },
+          },
+          {
+            id: "katana-02",
+            no: "027",
+            image: "https://picsum.photos/seed/katana-sword/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第2展示室", category: "歴史", title: "刀剣", subtitle: "室町時代・15世紀",
+                description: "反りの深い姿が特徴的な打刀。刃文には互の目乱れが見られ、当時の刀工の高い技術がうかがえる。" },
+              en: { room: "Gallery 2", category: "History", title: "Sword", subtitle: "Muromachi period, 15th century",
+                description: "A katana with a pronounced curve. The irregular wave-like temper line reveals the swordsmith's high level of skill." },
+              zh: { room: "第2展厅", category: "历史", title: "刀剑", subtitle: "室町时代・15世纪",
+                description: "弯曲弧度较深的打刀。刃纹呈现出不规则波纹,展现出当时刀工的精湛技艺。" },
+              ko: { room: "제2전시실", category: "역사", title: "도검", subtitle: "무로마치시대・15세기",
+                description: "휘어짐이深度가 특징인 우치가타나. 칼날 무늬에서 불규칙한 물결이 보이며, 당시 도공의 뛰어난 기술을 엿볼 수 있다." },
+            },
+          },
+          {
+            id: "ukiyoe-03",
+            no: "041",
+            image: "https://picsum.photos/seed/ukiyoe-print/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第2展示室", category: "美術", title: "浮世絵", subtitle: "江戸時代後期・多色摺木版画",
+                description: "街道の風景を題材にした多色摺の木版画。摺りの版を重ねるごとに色を足していく技法により、繊細なグラデーションが表現されている。" },
+              en: { room: "Gallery 2", category: "Art", title: "Ukiyo-e Print", subtitle: "Late Edo period, polychrome woodblock print",
+                description: "A woodblock print depicting a highway landscape. Layering multiple carved blocks produced its delicate color gradations." },
+              zh: { room: "第2展厅", category: "美术", title: "浮世绘", subtitle: "江户时代后期・多色木版画",
+                description: "以街道风景为题材的多色木版画。通过逐层叠加印版的技法,呈现出细腻的色彩渐变。" },
+              ko: { room: "제2전시실", category: "미술", title: "우키요에", subtitle: "에도시대 후기・다색 목판화",
+                description: "가도의 풍경을 소재로 한 다색 목판화. 판을 겹쳐 색을 더하는 기법으로 섬세한 그러데이션을 표현했다." },
+            },
+          },
+          {
+            id: "butsuzo-04",
+            no: "053",
+            image: "https://picsum.photos/seed/wooden-buddha/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第3展示室", category: "美術", title: "木造仏坐像", subtitle: "平安時代・寄木造",
+                description: "複数の木材を組み合わせて彫る寄木造の技法で作られた坐像。穏やかな表情と流れるような衣文の彫りに、平安期の様式がよく表れている。" },
+              en: { room: "Gallery 3", category: "Art", title: "Seated Wooden Buddha", subtitle: "Heian period, joined-block technique",
+                description: "A seated figure carved using the joined-woodblock technique. Its serene expression and flowing robe lines reflect Heian-period style." },
+              zh: { room: "第3展厅", category: "美术", title: "木造佛坐像", subtitle: "平安时代・寄木造",
+                description: "采用多块木材拼接雕刻而成的坐像。柔和的表情与流畅的衣纹雕刻,充分体现了平安时代的样式。" },
+              ko: { room: "제3전시실", category: "미술", title: "목조 불좌상", subtitle: "헤이안시대・요세기즈쿠리",
+                description: "여러 목재를 짜맞춰 조각하는 요세기즈쿠리 기법으로 만들어진 좌상. 온화한 표정과 흐르는 듯한 옷주름 조각에 헤이안 시대의 양식이 잘 드러난다." },
+            },
+          },
+          {
+            id: "gusoku-05",
+            no: "066",
+            image: "https://picsum.photos/seed/samurai-armor/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第2展示室", category: "歴史", title: "甲冑", subtitle: "安土桃山時代・当世具足",
+                description: "実戦向けに軽量化された当世具足の一領。鉄板を組み合わせた胴と、可動域を確保した草摺の構造に工夫が見られる。" },
+              en: { room: "Gallery 2", category: "History", title: "Armor", subtitle: "Azuchi-Momoyama period, tosei gusoku",
+                description: "A lightweight suit of armor built for actual combat. Its plated cuirass and articulated skirt panels show practical battlefield design." },
+              zh: { room: "第2展厅", category: "历史", title: "甲胄", subtitle: "安土桃山时代・当世具足",
+                description: "为实战而轻量化的当世具足。铁板拼接的胴甲与确保活动范围的草摺结构,体现了战国时代注重实用的巧思。" },
+              ko: { room: "제2전시실", category: "역사", title: "갑주", subtitle: "아즈치모모야마시대・도세이구소쿠",
+                description: "실전을 위해 경량화된 도세이구소쿠 한 벌. 철판을 조합한 몸통과 가동 범위를 확보한 구조에서 실용성을 중시한 고안이 엿보인다." },
+            },
+          },
+          {
+            id: "map-06",
+            no: "078",
+            image: "https://picsum.photos/seed/old-map-japan/900/700",
+            video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+            translations: {
+              ja: { room: "第1展示室", category: "歴史", title: "古地図", subtitle: "江戸時代・彩色写本",
+                description: "街道と宿場を彩色で描き分けた道中図。距離や地形の描写には測量に基づく正確さが見られる。" },
+              en: { room: "Gallery 1", category: "History", title: "Old Map", subtitle: "Edo period, hand-colored manuscript",
+                description: "A hand-colored route map distinguishing highways and post towns by color. Distances and terrain are rendered with surveyed accuracy." },
+              zh: { room: "第1展厅", category: "历史", title: "古地图", subtitle: "江户时代・彩色写本",
+                description: "以彩色区分街道与驿站的行程图。距离与地形の描绘基于测量,具有较高的准确性。" },
+              ko: { room: "제1전시실", category: "역사", title: "고지도", subtitle: "에도시대・채색 필사본",
+                description: "가도와 역참을 색으로 구분해 그린 도로 지도. 거리와 지형 묘사에 측량에 기반한 정확성이 돋보인다." },
+            },
+          },
+        ];
+
+        const LANGUAGES = [
+          { code: "ja", label: "日本語" },
+          { code: "en", label: "English" },
+          { code: "zh", label: "中文" },
+          { code: "ko", label: "한국어" },
+        ];
+
+        const UI = {
+          ja: { eyebrow: "MUSEUM GUIDE", heading: "展示ガイド", tagline: "見たい展示物にタッチしてください", back: "展示一覧へ戻る", videoLabel: "解説映像(約2分)", chooseLanguage: "言語を選択" },
+          en: { eyebrow: "MUSEUM GUIDE", heading: "Exhibition Guide", tagline: "Touch an exhibit to learn more", back: "Back to exhibits", videoLabel: "Video guide (approx. 2 min)", chooseLanguage: "Select language" },
+          zh: { eyebrow: "MUSEUM GUIDE", heading: "展览导览", tagline: "点击展品即可查看详情", back: "返回展品列表", videoLabel: "讲解视频(约2分钟)", chooseLanguage: "选择语言" },
+          ko: { eyebrow: "MUSEUM GUIDE", heading: "전시 가이드", tagline: "보고 싶은 전시물을 터치하세요", back: "전시 목록으로 돌아가기", videoLabel: "해설 영상(약 2분)", chooseLanguage: "언어 선택" },
+        };
+
+        const IDLE_TIMEOUT_MS = 45000;
+        const LOCALE_MAP = { ja: "ja-JP", en: "en-US", zh: "zh-CN", ko: "ko-KR" };
+
+        function MuseumGuide() {
+          const [screen, setScreen] = React.useState("home");
+          const [selectedId, setSelectedId] = React.useState(null);
+          const [lang, setLang] = React.useState("ja");
+          const [now, setNow] = React.useState(new Date());
+          const idleTimer = React.useRef(null);
+
+          const t = UI[lang];
+          const selected = EXHIBITS.find((e) => e.id === selectedId) || null;
+
+          React.useEffect(() => {
+            const timer = setInterval(() => setNow(new Date()), 30000);
+            return () => clearInterval(timer);
+          }, []);
+
+          React.useEffect(() => {
+            if (screen !== "detail") return undefined;
+            const resetTimer = () => {
+              clearTimeout(idleTimer.current);
+              idleTimer.current = setTimeout(() => {
+                setScreen("home");
+                setSelectedId(null);
+              }, IDLE_TIMEOUT_MS);
+            };
+            resetTimer();
+            window.addEventListener("pointerdown", resetTimer);
+            return () => {
+              clearTimeout(idleTimer.current);
+              window.removeEventListener("pointerdown", resetTimer);
+            };
+          }, [screen]);
+
+          const openExhibit = (id) => {
+            setSelectedId(id);
+            setScreen("detail");
+          };
+
+          const goHome = () => {
+            setScreen("home");
+            setSelectedId(null);
+          };
+
+          const timeLabel = now.toLocaleTimeString(LOCALE_MAP[lang], { hour: "2-digit", minute: "2-digit" });
+
+          return (
+            <div className="w-full h-screen overflow-hidden flex flex-col" style={{ background: "var(--wall)" }}>
+              <style>{`
+                :root {
+                  --wall: #15130f;
+                  --wall-2: #1e1b15;
+                  --ivory: #ede6d6;
+                  --stone: #948c78;
+                  --bronze: #b08a4e;
+                  --bronze-dim: #7d6136;
+                  --burgundy: #5c1f2e;
+                }
+                body { background: var(--wall); margin: 0; }
+                .mg-root { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: var(--ivory); }
+                .mg-serif { font-family: 'Playfair Display', 'Noto Serif JP', serif; }
+                .mg-eyebrow { letter-spacing: 0.28em; font-size: 11px; color: var(--bronze); text-transform: uppercase; }
+                .mg-card { background: var(--wall-2); border: 1px solid rgba(176,138,78,0.28); border-radius: 4px; position: relative; transition: transform 160ms ease; cursor: pointer; }
+                .mg-card:active { transform: scale(0.97); border-color: var(--bronze); }
+                .mg-card::before, .mg-card::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze-dim); top: 10px; }
+                .mg-card::before { left: 10px; } .mg-card::after { right: 10px; }
+                .mg-btn:active { transform: scale(0.95); }
+                .mg-plaque { background: var(--wall-2); border: 1px solid rgba(176,138,78,0.28); border-left: 3px solid var(--bronze); }
+                .mg-scroll::-webkit-scrollbar { width: 6px; }
+                .mg-scroll::-webkit-scrollbar-thumb { background: var(--bronze-dim); border-radius: 3px; }
+                .mg-langbar { background: var(--wall-2); border-top: 1px solid rgba(176,138,78,0.28); }
+                .mg-langbtn { font-size: 14px; color: var(--stone); border: 1px solid transparent; transition: all 120ms ease; }
+                .mg-langbtn.active { color: var(--wall); background: var(--bronze); border-color: var(--bronze); }
+              `}</style>
+
+              <div className="mg-root flex-1 min-h-0">
+                {screen === "home" ? (
+                  <HomeScreen exhibits={EXHIBITS} onSelect={openExhibit} timeLabel={timeLabel} lang={lang} t={t} />
+                ) : (
+                  <DetailScreen exhibit={selected} onBack={goHome} lang={lang} t={t} />
+                )}
+              </div>
+              <LanguageBar lang={lang} setLang={setLang} t={t} />
+            </div>
+          );
+        }
+
+        function LanguageBar({ lang, setLang, t }) {
+          return (
+            <div className="mg-langbar w-full flex items-center justify-center gap-3 py-4 shrink-0">
+              <Globe size={16} className="mr-1 stroke-[#948c78]" />
+              <span className="mg-eyebrow mr-2" style={{ fontSize: "10px" }}>{t.chooseLanguage}</span>
+              {LANGUAGES.map((l) => (
+                <button key={l.code} onClick={() => setLang(l.code)} className={`mg-langbtn px-5 py-2.5 rounded-full ${lang === l.code ? "active" : ""}`}>
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          );
+        }
+
+        function HomeScreen({ exhibits, onSelect, timeLabel, lang, t }) {
+          return (
+            <div className="w-full h-full flex flex-col px-6 md:px-14 py-10 overflow-hidden">
+              <div className="flex items-end justify-between mb-10 shrink-0">
+                <div>
+                  <div className="mg-eyebrow mb-3">{t.eyebrow}</div>
+                  <h1 className="mg-serif text-3xl md:text-5xl font-semibold leading-tight">{t.heading}</h1>
+                  <p className="mt-2 text-sm md:text-base text-[#948c78]">{t.tagline}</p>
+                </div>
+                <div className="flex items-center gap-2 text-[#948c78]">
+                  <Clock3 size={18} />
+                  <span className="text-sm md:text-base tracking-wider">{timeLabel}</span>
+                </div>
+              </div>
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 overflow-y-auto mg-scroll pb-4 min-h-0">
+                {exhibits.map((ex) => {
+                  const tr = ex.translations[lang];
+                  return (
+                    <button key={ex.id} onClick={() => onSelect(ex.id)} className="mg-card text-left p-4 flex flex-col">
+                      <div className="w-full overflow-hidden rounded-sm mb-4 aspect-[4/3]">
+                        <img src={ex.image} alt={tr.title} className="w-full h-full object-cover" draggable="false" />
+                      </div>
+                      <div className="mg-eyebrow mb-1">No.{ex.no} ・ {tr.category}</div>
+                      <div className="mg-serif text-xl font-semibold">{tr.title}</div>
+                      <div className="text-[#948c78] text-xs mt-1">{tr.subtitle}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        }
+
+        function DetailScreen({ exhibit, onBack, lang, t }) {
+          if (!exhibit) return null;
+          const tr = exhibit.translations[lang];
+          return (
+            <div className="w-full h-full flex flex-col px-6 md:px-14 py-6 md:py-10 overflow-hidden">
+              <button onClick={onBack} className="mg-btn flex items-center gap-2 self-start mb-6 px-5 py-2.5 rounded-full shrink-0 bg-[#1e1b15] border border-[#b08a4e]/40">
+                <ArrowLeft size={18} className="stroke-[#b08a4e]" />
+                <span className="text-sm">{t.back}</span>
+              </button>
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 min-h-0 overflow-y-auto md:overflow-hidden">
+                <div className="flex flex-col">
+                  <div className="w-full overflow-hidden rounded-sm mb-4 border border-[#b08a4e]/30">
+                    <video key={exhibit.id} src={exhibit.video} poster={exhibit.image} controls playsInline className="w-full aspect-[4/3] object-cover block" />
+                  </div>
+                  <div className="flex items-center gap-2 text-[#948c78] text-xs">
+                    <PlayCircle size={16} />{t.videoLabel}
+                  </div>
+                </div>
+                <div className="mg-plaque rounded-sm p-6 md:p-8 flex flex-col overflow-y-auto mg-scroll">
+                  <div className="mg-eyebrow mb-3">No.{exhibit.no} ・ {tr.category}</div>
+                  <h2 className="mg-serif text-2xl md:text-4xl font-semibold leading-snug">{tr.title}</h2>
+                  <div className="text-[#b08a4e] text-sm mt-1">{tr.subtitle}</div>
+                  <div className="flex items-center gap-2 mt-4 pt-4 border-t border-[#b08a4e]/20 text-[#948c78] text-sm">
+                    <MapPin size={16} />{tr.room}
+                  </div>
+                  <p className="mt-4 text-sm md:text-base leading-relaxed text-[#ede6d6]">{tr.description}</p>
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<MuseumGuide />);
+    </script>
+</body>
+</html>
